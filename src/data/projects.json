@@ -1,0 +1,94 @@
+[
+  {
+    "id": "iterview",
+    "side": "left",
+    "imgCols": 7,
+    "ratio": "16 / 10",
+    "title": "ITerview",
+    "subtitle": "AI Interview Simulation and Evaluation Platform",
+    "type": "Capstone project",
+    "context": "SPCBA, 2026",
+    "description": "A web platform that helps graduating IT students practice job interviews through AI-powered interview simulations and evaluation.",
+    "contributions": [
+      "Wrote the project documentation",
+      "Designed the user interface",
+      "Tested the system, found functional issues, and helped refine features",
+      "Worked with the development team throughout"
+    ],
+    "teammates": "The MERN stack implementation.",
+    "tech": [],
+    "image": "/projects/iterview.png",
+    "imageAlt": "ITerview screenshot",
+    "github": "",
+    "demo": ""
+  },
+  {
+    "id": "osa",
+    "side": "right",
+    "imgCols": 7,
+    "ratio": "4 / 3",
+    "title": "Office of the Student Affairs (OSA) System",
+    "subtitle": "",
+    "type": "Academic software project",
+    "context": "SPCBA",
+    "description": "A web-based system for the Office of the Student Affairs, built with PHP and MySQL.",
+    "contributions": [
+      "Coded the system's functionality in PHP and MySQL (my main contribution)",
+      "Designed the user interfaces",
+      "Implemented the application workflows",
+      "Helped with database tasks and integration"
+    ],
+    "teammates": "",
+    "tech": ["PHP", "MySQL", "XAMPP"],
+    "image": "/projects/osa.png",
+    "imageAlt": "OSA System screenshot",
+    "github": "",
+    "demo": ""
+  },
+  {
+    "id": "oldtown",
+    "side": "left",
+    "imgCols": 6,
+    "ratio": "3 / 2",
+    "title": "Oldtown Coffee POS",
+    "subtitle": "Desktop point-of-sale system",
+    "type": "Academic software project",
+    "context": "",
+    "description": "A Java desktop point-of-sale application with a graphical user interface.",
+    "contributions": [
+      "Programmed the application functions",
+      "Implemented the system logic",
+      "Designed the interface",
+      "Applied object-oriented programming concepts"
+    ],
+    "teammates": "",
+    "tech": ["Java", "NetBeans IDE"],
+    "image": "/projects/oldtown.png",
+    "imageAlt": "Oldtown Coffee POS screenshot",
+    "github": "",
+    "demo": ""
+  },
+  {
+    "id": "swapko",
+    "side": "right",
+    "imgCols": 4,
+    "ratio": "3 / 4",
+    "title": "SwapKo!",
+    "subtitle": "Trade-to-trade mobile app",
+    "type": "Academic mobile app project",
+    "context": "",
+    "description": "A mobile app concept for trading items for items, with no money involved.",
+    "contributions": [
+      "Developed the mobile app and coded its features in Dart and Flutter",
+      "Integrated Firebase",
+      "Integrated Groq AI",
+      "Designed the interface"
+    ],
+    "teammates": "",
+    "tech": ["Dart", "Flutter", "Firebase", "Groq AI"],
+    "image": "/projects/swapko.png",
+    "imageAlt": "SwapKo! screenshot",
+    "github": "",
+    "demo": ""
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "name": "Samantha Nicole C. Permejo",
+  "shortName": "Samantha Permejo",
+  "location": "Muntinlupa City, Philippines",
+  "email": "nicolepermejo04@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/permejo-427358440/",
+  "github": "https://github.com/nicolepermejo",
+  "resume": "/Samantha-Permejo-Resume.pdf",
+  "photo": "/samantha.jpg",
+  "photoAlt": "Samantha Permejo",
+  "hero": {
+    "title": "Hi, I'm Samantha.",
+    "intro": "I build applications, write code, and turn ideas into working systems.",
+    "text": "I'm an Information Technology student at SPCBA in Muntinlupa. So far I've built school projects in PHP, Java, and Flutter, and the part I enjoy most is getting features to work and figuring out what broke when they don't."
+  },
+  "status": "I'm looking for an on-site IT internship (500 hours) starting January or early February 2027.",
+  "about": [
+    "I'm a BS Information Technology student at San Pedro College of Business Administration, graduating in 2027, and a consistent Dean's Lister. The part of IT I enjoy most is the coding: writing the functions behind a system, connecting them to a database, and debugging when something doesn't behave.",
+    "On the OSA System, my main contribution was the PHP and MySQL functionality. On the Oldtown Coffee POS, I programmed the application logic in Java. On SwapKo!, I built features in Flutter and connected Firebase and Groq AI. On our capstone, ITerview, I worked on documentation, the interface, and testing, while my teammates handled the MERN stack.",
+    "I design interfaces too, but I care more about how a system works than how it looks. I'd call my level basic to intermediate, with PHP, Java, and Python as my strongest languages. I'm looking for an internship where I can keep learning on real systems."
+  ],
+  "education": {
+    "school": "San Pedro College of Business Administration",
+    "degree": "BS Information Technology",
+    "graduation": "Expected graduation: 2027",
+    "recognition": "Consistent Dean's Lister"
+  }
+}

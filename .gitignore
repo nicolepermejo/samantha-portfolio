@@ -1,0 +1,6 @@
+node_modules
+dist
+.vercel
+
+# Installer files
+*.exe
