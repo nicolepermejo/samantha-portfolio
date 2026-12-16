@@ -1,35 +1,21 @@
-import { useState } from "react";
-
 // Default screen ratios (width / height) used until the real image loads.
-const DEFAULT_RATIO = { web: 16 / 9, desktop: 4 / 3, mobile: 9 / 19 };
+export const DEFAULT_RATIO = { web: 16 / 9, desktop: 16 / 10, mobile: 9 / 19 };
 
 /**
- * Shows a screenshot inside a device-appropriate frame.
- * The screen box takes the image's REAL aspect ratio once it loads, and the
- * image is drawn with object-fit: contain, so nothing is ever cropped or stretched.
- * If the file is missing, onMissing() lets the parent drop the frame entirely.
+ * A device-appropriate frame (browser, desktop window, or phone) around any content.
+ * The screen box uses the given ratio (the first screenshot's real ratio), and images
+ * inside it use object-fit: contain, so nothing is ever cropped or stretched.
  */
-export default function DeviceFrame({ device, src, alt, title, onMissing }) {
-  const [ratio, setRatio] = useState(DEFAULT_RATIO[device] ?? 16 / 9);
-
+export default function DeviceFrame({ device, ratio, title, children }) {
   const screen = (
     <div className="screen" style={{ aspectRatio: String(ratio) }}>
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        onLoad={(e) => {
-          const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
-          if (w && h) setRatio(w / h);
-        }}
-        onError={onMissing}
-      />
+      {children}
     </div>
   );
 
   if (device === "mobile") {
     return (
-      <div className="frame frame-phone" style={{ "--ratio": ratio }}>
+      <div className="frame frame-phone">
         <span className="phone-speaker" aria-hidden="true" />
         {screen}
         <span className="phone-bar" aria-hidden="true" />

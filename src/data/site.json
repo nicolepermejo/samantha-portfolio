@@ -12,7 +12,7 @@
   "hero": {
     "headline": "I write the code behind the features.",
     "lead": "I'm an Information Technology student who enjoys programming, building application functionality, working with databases, and solving technical problems.",
-    "text": "Most of my work so far is school projects in PHP, Java, and Flutter: a student affairs system, a desktop point-of-sale app, and a mobile trading app."
+    "text": "Most of my work so far is in PHP, Java, and Flutter: a student affairs system for a client, a desktop point-of-sale app, and a mobile trading app."
   },
   "ojt": "On-site · 500 hours · January or early February 2027",
   "aboutStatement": "Coding the functions, connecting the database, and fixing what breaks.",
@@ -26,5 +26,6 @@
     "degree": "BS Information Technology",
     "graduation": "Expected graduation: 2027",
     "recognition": "Consistent Dean's Lister"
-  }
+  },
+  "web3formsKey": ""
 }

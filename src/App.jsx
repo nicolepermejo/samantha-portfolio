@@ -5,6 +5,8 @@ import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import ProjectItem from "./components/ProjectItem.jsx";
 import ContactForm from "./components/ContactForm.jsx";
+import CopyEmail from "./components/CopyEmail.jsx";
+import ToTop from "./components/ToTop.jsx";
 import useReveal from "./hooks/useReveal.js";
 
 function Reveal({ as: Tag = "div", className, children }) {
@@ -24,8 +26,17 @@ export default function App() {
           <div className="container">
             <Reveal className="section-head">
               <h2 id="projects-title">Selected projects</h2>
-              <p>Four school projects. Each one lists what I did myself and what my teammates handled.</p>
+              <p>A capstone, a client-based system, and two school projects. Each one lists what I did myself and what my teammates handled. Click any screenshot to enlarge it.</p>
             </Reveal>
+            <nav className="p-index" aria-label="Project index">
+              {projects.map((p, i) => (
+                <a key={p.id} href={`#${p.id}`}>
+                  <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                  <strong>{p.title}</strong>
+                  <small>{p.type}</small>
+                </a>
+              ))}
+            </nav>
           </div>
           {projects.map((p, i) => (
             <div className={`project-wrap ${p.layout === "device" ? "is-tinted" : ""}`} key={p.id}>
@@ -89,7 +100,7 @@ export default function App() {
                 <p className="muted">{site.education.graduation}</p>
                 <p className="recognition">{site.education.recognition}</p>
 
-                <h3 className="kicker sub-kicker">School project experience</h3>
+                <h3 className="kicker sub-kicker">Project experience</h3>
                 <ul className="exp">
                   {projects.map((p) => (
                     <li key={p.id}><a href="#projects"><strong>{p.title}</strong></a><span className="muted">{p.role}</span></li>
@@ -113,15 +124,16 @@ export default function App() {
             <div className="contact-grid">
               <div>
                 <h2 id="contact-title">Say hello.</h2>
-                <p className="contact-intro">I'm looking for an OJT placement and happy to talk about my projects. Email is the quickest way to reach me.</p>
+                <p className="contact-intro">I'm looking for an OJT placement and happy to talk about my projects. Send me a message here or email me directly.</p>
                 <a className="big-email" href={`mailto:${site.email}`}>{site.email}</a>
+                <CopyEmail email={site.email} />
                 <ul className="contact-list">
                   <li><span>LinkedIn</span><a href={site.linkedin} target="_blank" rel="noreferrer">linkedin.com/in/permejo-427358440</a></li>
                   <li><span>GitHub</span><a href={site.github} target="_blank" rel="noreferrer">github.com/nicolepermejo</a></li>
                   <li><span>Based in</span>{site.location}</li>
                 </ul>
               </div>
-              <ContactForm to={site.email} />
+              <ContactForm to={site.email} accessKey={import.meta.env.VITE_WEB3FORMS_KEY || site.web3formsKey} />
             </div>
           </div>
         </section>
@@ -132,6 +144,7 @@ export default function App() {
           <a href="#top">Back to top</a>
         </div>
       </footer>
+      <ToTop />
     </>
   );
 }

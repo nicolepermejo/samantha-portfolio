@@ -1,24 +1,26 @@
 import { useState } from "react";
-import DeviceFrame from "./DeviceFrame.jsx";
+import ProjectGallery from "./ProjectGallery.jsx";
 import useReveal from "../hooks/useReveal.js";
 
 export default function ProjectItem({ project: p, number }) {
   const ref = useReveal();
-  const [hasImage, setHasImage] = useState(Boolean(p.image));
+  const [hasImage, setHasImage] = useState((p.images ?? []).length > 0);
   const links = [
     p.github && { href: p.github, label: "GitHub" },
-    p.demo && { href: p.demo, label: "Live demo" }
+    p.demo && { href: p.demo, label: p.demoLabel || "Live site" }
   ].filter(Boolean);
 
-  // No screenshot yet: present the project as text only, with no empty frame.
+  const groups = p.techGroups ?? (p.tech?.length ? [{ label: "", items: p.tech }] : []);
+
+  // No screenshots available: present the project as text only, with no empty frame.
   const layout = hasImage ? p.layout : "text";
 
   return (
-    <article ref={ref} className={`project project--${layout} project--${p.device}`} aria-labelledby={`${p.id}-title`}>
+    <article ref={ref} id={p.id} className={`project project--${layout} project--${p.device}`} aria-labelledby={`${p.id}-title`}>
       <header className="p-head">
         <span className="p-num" aria-hidden="true">{number}</span>
         <div>
-          <p className="meta">{[p.type, p.context].filter(Boolean).join(" · ")}</p>
+          <p className="meta"><span className="type-badge">{p.type}</span>{p.context ? ` · ${p.context}` : ""}</p>
           <h3 id={`${p.id}-title`}>{p.title}</h3>
           <p className="subtitle">{p.subtitle}</p>
         </div>
@@ -26,12 +28,19 @@ export default function ProjectItem({ project: p, number }) {
 
       {hasImage && (
         <div className="p-media">
-          <DeviceFrame device={p.device} src={p.image} alt={p.imageAlt || `${p.title} screenshot`} title={p.title} onMissing={() => setHasImage(false)} />
+          <ProjectGallery project={p} onMissing={() => setHasImage(false)} />
         </div>
       )}
 
       <div className="p-body">
         <p className="desc">{p.description}</p>
+        {links.length > 0 && (
+          <ul className="project-links">
+            {links.map((l) => (
+              <li key={l.href}><a className="btn btn-sm" href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a></li>
+            ))}
+          </ul>
+        )}
         <div className="p-cols">
           <div>
             <h4>What I worked on</h4>
@@ -46,18 +55,18 @@ export default function ProjectItem({ project: p, number }) {
                 <p>{p.teammates}</p>
               </div>
             )}
-            {p.tech.length > 0 && (
+            {groups.length > 0 && (
               <>
-                <h4>Built with</h4>
-                <p className="tech">{p.tech.join(", ")}</p>
-              </>
-            )}
-            {links.length > 0 && (
-              <ul className="project-links">
-                {links.map((l) => (
-                  <li key={l.href}><a href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a></li>
+                <h4>Technologies / Skills</h4>
+                {groups.map((g) => (
+                  <div className="tech-group" key={g.label || "all"}>
+                    {g.label && <p className="tech-label">{g.label}</p>}
+                    <ul className="tech-list">
+                      {g.items.map((t) => <li key={t}>{t}</li>)}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </>
             )}
           </div>
         </div>

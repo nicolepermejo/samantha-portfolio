@@ -5,7 +5,7 @@
     "device": "web",
     "title": "ITerview",
     "subtitle": "Web-based AI interview simulation and evaluation platform",
-    "type": "Capstone project",
+    "type": "Capstone Project",
     "context": "SPCBA, 2026",
     "role": "Documentation, UI design, testing",
     "description": "A web platform that helps graduating IT students practice job interviews through AI-powered interview simulations and evaluation.",
@@ -17,10 +17,53 @@
     ],
     "teammates": "The MERN stack implementation.",
     "tech": [],
-    "image": "/projects/iterview.png",
-    "imageAlt": "ITerview home page showing the interview practice interface",
     "github": "",
-    "demo": ""
+    "demo": "",
+    "ratio": 1.779,
+    "images": [
+      {
+        "src": "/projects/iterview/landingpage.png",
+        "alt": "ITerview landing page",
+        "caption": "Landing page"
+      },
+      {
+        "src": "/projects/iterview/loadingpage.png",
+        "alt": "ITerview loading screen with the fox mascot",
+        "caption": "Loading screen"
+      },
+      {
+        "src": "/projects/iterview/studentdashboard.png",
+        "alt": "ITerview student dashboard",
+        "caption": "Student dashboard"
+      },
+      {
+        "src": "/projects/iterview/admindashboard.png",
+        "alt": "ITerview admin dashboard",
+        "caption": "Admin dashboard"
+      }
+    ],
+    "techGroups": [
+      {
+        "label": "Team technologies (built by teammates)",
+        "items": [
+          "MERN stack",
+          "MongoDB",
+          "Express.js",
+          "React",
+          "Node.js"
+        ]
+      },
+      {
+        "label": "My skills on this project",
+        "items": [
+          "Documentation",
+          "UI design",
+          "System testing",
+          "Feature refinement"
+        ]
+      }
+    ],
+    "demoLabel": "Visit ITerview"
   },
   {
     "id": "osa",
@@ -28,7 +71,7 @@
     "device": "web",
     "title": "Office of the Student Affairs (OSA) System",
     "subtitle": "Student portal built with PHP and MySQL",
-    "type": "Academic software project",
+    "type": "Client-based Project",
     "context": "SPCBA",
     "role": "Core PHP and MySQL functionality",
     "description": "A web-based system for the Office of the Student Affairs, built with PHP and MySQL.",
@@ -39,11 +82,41 @@
       "Helped with database tasks and integration"
     ],
     "teammates": "",
-    "tech": ["PHP", "MySQL", "XAMPP"],
-    "image": "/projects/osa.png",
-    "imageAlt": "OSA System student portal landing page",
+    "tech": [
+      "PHP",
+      "MySQL",
+      "XAMPP"
+    ],
     "github": "",
-    "demo": ""
+    "demo": "",
+    "ratio": 1.778,
+    "images": [
+      {
+        "src": "/projects/osa/landingpage.png",
+        "alt": "OSA System landing page",
+        "caption": "Landing page"
+      },
+      {
+        "src": "/projects/osa/loginpage.png",
+        "alt": "OSA System login page",
+        "caption": "Login page"
+      },
+      {
+        "src": "/projects/osa/dashboard.png",
+        "alt": "OSA System student dashboard",
+        "caption": "Student dashboard"
+      },
+      {
+        "src": "/projects/osa/adminlogin.png",
+        "alt": "OSA System admin login",
+        "caption": "Admin login"
+      },
+      {
+        "src": "/projects/osa/admindashboard.png",
+        "alt": "OSA System admin dashboard",
+        "caption": "Admin dashboard"
+      }
+    ]
   },
   {
     "id": "oldtown",
@@ -51,7 +124,7 @@
     "device": "desktop",
     "title": "Oldtown Coffee POS",
     "subtitle": "Java desktop point-of-sale application",
-    "type": "Academic software project",
+    "type": "School Project",
     "context": "",
     "role": "Application logic in Java, using OOP",
     "description": "A Java desktop point-of-sale application with a graphical user interface.",
@@ -62,11 +135,30 @@
       "Applied object-oriented programming concepts"
     ],
     "teammates": "",
-    "tech": ["Java", "NetBeans IDE"],
-    "image": "/projects/oldtown.png",
-    "imageAlt": "Oldtown Coffee POS screenshot",
+    "tech": [
+      "Java",
+      "NetBeans IDE"
+    ],
     "github": "",
-    "demo": ""
+    "demo": "",
+    "ratio": 2.206,
+    "images": [
+      {
+        "src": "/projects/oldtown/landingpage.png",
+        "alt": "Oldtown Coffee POS welcome screen",
+        "caption": "Welcome screen"
+      },
+      {
+        "src": "/projects/oldtown/menu.png",
+        "alt": "Oldtown Coffee POS menu",
+        "caption": "Menu"
+      },
+      {
+        "src": "/projects/oldtown/orderpage.png",
+        "alt": "Oldtown Coffee POS order page",
+        "caption": "Order page"
+      }
+    ]
   },
   {
     "id": "swapko",
@@ -74,7 +166,7 @@
     "device": "mobile",
     "title": "SwapKo!",
     "subtitle": "Mobile barter app",
-    "type": "Academic mobile app project",
+    "type": "School Project",
     "context": "",
     "role": "Flutter features, Firebase and Groq AI integration",
     "description": "A mobile app concept for trading items for items, with no money involved. Built with Dart, Flutter, Firebase, and Groq AI.",
@@ -85,10 +177,46 @@
       "Designed the interface"
     ],
     "teammates": "",
-    "tech": ["Dart", "Flutter", "Firebase", "Groq AI"],
-    "image": "/projects/swapko.png",
-    "imageAlt": "SwapKo! welcome screen on a phone",
+    "tech": [
+      "Dart",
+      "Flutter",
+      "Firebase Cloud Firestore",
+      "Firebase Authentication",
+      "Firebase Cloud Messaging (FCM)",
+      "Flutter Local Notifications",
+      "REST API / HTTP integration",
+      "Groq API for AI chatbot",
+      "Cloudinary for image storage",
+      "Image Picker",
+      "Realtime data streaming with StreamBuilder",
+      "Material Design 3",
+      "Android and iOS support",
+      "Git / GitHub"
+    ],
     "github": "",
-    "demo": ""
+    "demo": "",
+    "ratio": 0.484,
+    "images": [
+      {
+        "src": "/projects/swapko/landingpage.png",
+        "alt": "SwapKo! welcome screen",
+        "caption": "Welcome screen"
+      },
+      {
+        "src": "/projects/swapko/dashboard.png",
+        "alt": "SwapKo! home feed",
+        "caption": "Home feed"
+      },
+      {
+        "src": "/projects/swapko/profile.png",
+        "alt": "SwapKo! profile screen",
+        "caption": "Profile"
+      },
+      {
+        "src": "/projects/swapko/admindashboard.png",
+        "alt": "SwapKo! admin dashboard",
+        "caption": "Admin dashboard"
+      }
+    ]
   }
 ]

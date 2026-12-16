@@ -2,7 +2,6 @@ import { useState } from "react";
 
 export default function Hero({ site }) {
   const [photoOk, setPhotoOk] = useState(true);
-  console.log("PHOTO PATH:", site.photo);
   const [loaded, setLoaded] = useState(false);
 
   return (
