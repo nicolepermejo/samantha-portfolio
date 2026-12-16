@@ -63,6 +63,8 @@ export default function ProjectGallery({ project, onMissing }) {
 
   const go = (i) => setIndex((i + n) % n);
   const current = images[cur];
+  const previous = n > 1 ? images[(cur - 1 + n) % n] : null;
+  const next = n > 1 ? images[(cur + 1) % n] : null;
 
   const onKeyDown = (e) => {
     if (n < 2) return;
@@ -107,6 +109,16 @@ export default function ProjectGallery({ project, onMissing }) {
         onBlur={() => setKbFocus(false)}
         onKeyDown={onKeyDown}
       >
+        {n > 1 && device !== "mobile" && (
+          <div className="gallery-peeks" aria-hidden="true">
+            <div className="gallery-peek gallery-peek--previous">
+              <img src={previous.src} alt="" loading="lazy" decoding="async" />
+            </div>
+            <div className="gallery-peek gallery-peek--next">
+              <img src={next.src} alt="" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        )}
         <DeviceFrame device={device} ratio={ratio} title={title}>
           <div className="slides" aria-live={running ? "off" : "polite"} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
             {images.map((img, i) => (
@@ -134,38 +146,28 @@ export default function ProjectGallery({ project, onMissing }) {
               </div>
             ))}
           </div>
+          {n > 1 && (
+            <div className="gallery-arrows" role="group" aria-label="Screenshot carousel controls">
+              <button type="button" className="gallery-control gallery-prev" onClick={() => go(cur - 1)} aria-label="Previous image">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+              <button type="button" className="gallery-control gallery-next" onClick={() => go(cur + 1)} aria-label="Next image">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+              <button type="button" className="gallery-control gallery-pause" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause automatic slideshow" : "Play automatic slideshow"}>
+                {playing ? (
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>
+                )}
+              </button>
+            </div>
+          )}
           <span className="zoom-hint" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="16" height="16"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </span>
         </DeviceFrame>
 
-        {n > 1 && (
-          <div className="g-controls">
-            <div className="g-dots" role="group" aria-label="Choose image">
-              {images.map((img, i) => (
-                <button key={img.src} type="button" className="g-dot" onClick={() => setIndex(i)} aria-label={`Show image ${i + 1} of ${n}`} aria-current={i === cur ? "true" : undefined} />
-              ))}
-            </div>
-            <div className="g-bar">
-              <div className="g-btns">
-                <button type="button" className="icon-btn" onClick={() => go(cur - 1)} aria-label="Previous image">
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </button>
-                <button type="button" className="icon-btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause automatic slideshow" : "Play automatic slideshow"}>
-                  {playing ? (
-                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
-                  ) : (
-                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>
-                  )}
-                </button>
-                <button type="button" className="icon-btn" onClick={() => go(cur + 1)} aria-label="Next image">
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </button>
-              </div>
-              <span className="g-count" aria-hidden="true">{cur + 1} / {n}</span>
-            </div>
-          </div>
-        )}
         {current.caption && <p className="g-caption">{current.caption}</p>}
       </div>
 

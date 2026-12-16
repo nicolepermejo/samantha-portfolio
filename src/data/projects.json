@@ -149,14 +149,14 @@
         "caption": "Welcome screen"
       },
       {
-        "src": "/projects/oldtown/menu.png",
-        "alt": "Oldtown Coffee POS menu",
-        "caption": "Menu"
-      },
-      {
         "src": "/projects/oldtown/orderpage.png",
         "alt": "Oldtown Coffee POS order page",
         "caption": "Order page"
+      },
+      {
+        "src": "/projects/oldtown/menu.png",
+        "alt": "Oldtown Coffee POS menu",
+        "caption": "Menu"
       }
     ]
   },
@@ -199,13 +199,13 @@
     "images": [
       {
         "src": "/projects/swapko/landingpage.png",
-        "alt": "SwapKo! welcome screen",
-        "caption": "Welcome screen"
+        "alt": "SwapKo! landing page",
+        "caption": "Landing page"
       },
       {
         "src": "/projects/swapko/dashboard.png",
-        "alt": "SwapKo! home feed",
-        "caption": "Home feed"
+        "alt": "SwapKo! dashboard and home feed",
+        "caption": "Dashboard"
       },
       {
         "src": "/projects/swapko/profile.png",

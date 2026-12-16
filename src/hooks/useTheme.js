@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const KEY = "theme";
-const COLORS = { light: "#F5F3EC", dark: "#0F1714" };
+const COLORS = { light: "#F2F7F1", dark: "#17231C" };
 
 const stored = () => {
   try { return localStorage.getItem(KEY); } catch { return null; }
