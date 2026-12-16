@@ -5,7 +5,7 @@ const links = [
   { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "background", label: "Education" },
+  { id: "background", label: "Background" },
   { id: "contact", label: "Contact" }
 ];
 const ids = links.map((l) => l.id);

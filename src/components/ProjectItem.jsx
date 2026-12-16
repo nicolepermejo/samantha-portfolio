@@ -1,31 +1,38 @@
+import { useState } from "react";
 import DeviceFrame from "./DeviceFrame.jsx";
+import useReveal from "../hooks/useReveal.js";
 
 export default function ProjectItem({ project: p, number }) {
+  const ref = useReveal();
+  const [hasImage, setHasImage] = useState(Boolean(p.image));
   const links = [
     p.github && { href: p.github, label: "GitHub" },
     p.demo && { href: p.demo, label: "Live demo" }
   ].filter(Boolean);
-  const path = p.image || `/projects/${p.id}.png`;
+
+  // No screenshot yet: present the project as text only, with no empty frame.
+  const layout = hasImage ? p.layout : "text";
 
   return (
-    <article className={`project project--${p.layout} project--${p.device}`} aria-labelledby={`${p.id}-title`}>
-      <div className="p-head">
+    <article ref={ref} className={`project project--${layout} project--${p.device}`} aria-labelledby={`${p.id}-title`}>
+      <header className="p-head">
         <span className="p-num" aria-hidden="true">{number}</span>
         <div>
           <p className="meta">{[p.type, p.context].filter(Boolean).join(" · ")}</p>
           <h3 id={`${p.id}-title`}>{p.title}</h3>
-          {p.subtitle && <p className="subtitle">{p.subtitle}</p>}
+          <p className="subtitle">{p.subtitle}</p>
         </div>
-      </div>
+      </header>
 
-      <div className="p-media">
-        <DeviceFrame device={p.device} src={p.image} alt={p.imageAlt || `${p.title} screenshot`} title={p.title} path={path} />
-      </div>
+      {hasImage && (
+        <div className="p-media">
+          <DeviceFrame device={p.device} src={p.image} alt={p.imageAlt || `${p.title} screenshot`} title={p.title} onMissing={() => setHasImage(false)} />
+        </div>
+      )}
 
       <div className="p-body">
         <p className="desc">{p.description}</p>
-
-        <div className="p-lists">
+        <div className="p-cols">
           <div>
             <h4>What I worked on</h4>
             <ul className="bullets">

@@ -1,36 +1,29 @@
 import { useState } from "react";
 
 // Default screen ratios (width / height) used until the real image loads.
-const DEFAULT_RATIO = { web: 16 / 10, desktop: 4 / 3, mobile: 9 / 19.5 };
+const DEFAULT_RATIO = { web: 16 / 9, desktop: 4 / 3, mobile: 9 / 19 };
 
 /**
  * Shows a screenshot inside a device-appropriate frame.
  * The screen box takes the image's REAL aspect ratio once it loads, and the
  * image is drawn with object-fit: contain, so nothing is ever cropped or stretched.
+ * If the file is missing, onMissing() lets the parent drop the frame entirely.
  */
-export default function DeviceFrame({ device, src, alt, title, path }) {
-  const [ratio, setRatio] = useState(DEFAULT_RATIO[device] ?? 16 / 10);
-  const [ok, setOk] = useState(Boolean(src));
+export default function DeviceFrame({ device, src, alt, title, onMissing }) {
+  const [ratio, setRatio] = useState(DEFAULT_RATIO[device] ?? 16 / 9);
 
   const screen = (
     <div className="screen" style={{ aspectRatio: String(ratio) }}>
-      {ok ? (
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          onLoad={(e) => {
-            const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
-            if (w && h) setRatio(w / h);
-          }}
-          onError={() => setOk(false)}
-        />
-      ) : (
-        <div className="screen-placeholder" role="img" aria-label={`Screenshot placeholder for ${title}`}>
-          <span>Screenshot placeholder</span>
-          <small>public{path}</small>
-        </div>
-      )}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onLoad={(e) => {
+          const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+          if (w && h) setRatio(w / h);
+        }}
+        onError={onMissing}
+      />
     </div>
   );
 

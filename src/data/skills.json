@@ -1,13 +1,20 @@
 {
-  "level": "Basic to intermediate proficiency. Strongest languages in bold.",
+  "level": "Basic to intermediate",
+  "strongest": ["PHP", "Java", "Python"],
   "groups": [
-    { "label": "Programming", "items": ["PHP", "Java", "Python", "C", "C++", "JavaScript", "Dart", "VB.NET"], "strong": ["PHP", "Java", "Python"] },
-    { "label": "Web", "items": ["HTML", "CSS", "JavaScript"] },
+    { "label": "Also know", "items": ["C", "C++", "HTML", "CSS", "JavaScript", "Dart", "VB.NET"] },
     { "label": "Databases", "items": ["MySQL", "Supabase", "Firebase"] },
-    { "label": "Tools", "items": ["VS Code", "NetBeans", "XAMPP", "Figma", "GitHub", "Flutter"] },
-    { "label": "AI", "items": ["Groq AI"] }
+    { "label": "Tools", "items": ["Git", "GitHub", "VS Code", "NetBeans", "XAMPP", "Figma"] },
+    { "label": "Frameworks and AI", "items": ["Flutter", "Groq AI"] }
   ],
-  "also": "Also: object-oriented programming, CRUD operations, database integration, debugging and troubleshooting, software testing, reading and modifying existing code.",
+  "abilities": [
+    "Writing programs",
+    "Implementing functions",
+    "Debugging errors",
+    "Understanding existing code",
+    "Working with databases",
+    "Implementing application interfaces"
+  ],
   "certifications": [
     { "title": "Python Essentials 1", "issuer": "Cisco Networking Academy" },
     { "title": "Cybersecurity Webinar", "issuer": "Upskilltech" },

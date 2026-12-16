@@ -2,38 +2,51 @@ import { useState } from "react";
 
 export default function Hero({ site }) {
   const [photoOk, setPhotoOk] = useState(true);
+  const [loaded, setLoaded] = useState(false);
+
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-panel" aria-hidden="true" />
       <div className="container hero-grid">
-        <div className="hero-text">
-          <h1 id="hero-title">{site.hero.title}</h1>
-          <p className="intro">{site.hero.intro}</p>
+        <div className="hero-head">
+          <p className="fullname">{site.name}</p>
+          <h1 id="hero-title">{site.hero.headline}</h1>
+        </div>
+
+        <figure className="portrait">
+          <div className={`portrait-frame ${loaded ? "is-loaded" : ""}`}>
+            <span className="monogram" aria-hidden="true">{site.initials}</span>
+            {photoOk && (
+              <img
+                src={site.photo}
+                alt={site.photoAlt}
+                width="800"
+                height="1000"
+                fetchpriority="high"
+                onLoad={() => setLoaded(true)}
+                onError={() => setPhotoOk(false)}
+              />
+            )}
+          </div>
+          <figcaption>{site.location}</figcaption>
+        </figure>
+
+        <div className="hero-body">
+          <p className="lead">{site.hero.lead}</p>
           <p className="text">{site.hero.text}</p>
           <div className="actions">
-            <a className="btn btn-primary" href="#projects">See my projects</a>
-            <a className="btn" href={site.resume} download>Resume</a>
-            <a className="link-action" href="#contact">Contact me</a>
+            <a className="btn btn-primary" href="#projects">View projects</a>
+            <a className="btn" href={site.resume} download>Download resume</a>
           </div>
-          <ul className="quick">
+          <ul className="quick" aria-label="Contact links">
             <li><a href={`mailto:${site.email}`}>Email</a></li>
             <li><a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
             <li><a href={site.github} target="_blank" rel="noreferrer">GitHub</a></li>
           </ul>
-          <p className="status"><span className="marker" aria-hidden="true" />{site.status}</p>
+          <dl className="ojt">
+            <dt>OJT availability</dt>
+            <dd>{site.ojt}</dd>
+          </dl>
         </div>
-
-        <figure className="portrait">
-          {photoOk ? (
-            <img src={site.photo} alt={site.photoAlt} width="800" height="1000" fetchpriority="high" onError={() => setPhotoOk(false)} />
-          ) : (
-            <div className="portrait-placeholder" role="img" aria-label="Photo placeholder">
-              <span>Photo placeholder</span>
-              <small>public/samantha.jpg</small>
-            </div>
-          )}
-          <figcaption>{site.location}</figcaption>
-        </figure>
       </div>
     </section>
   );

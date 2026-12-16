@@ -1,30 +1,25 @@
 {
   "name": "Samantha Nicole C. Permejo",
   "shortName": "Samantha Permejo",
+  "initials": "SP",
   "location": "Muntinlupa City, Philippines",
   "email": "nicolepermejo04@gmail.com",
   "linkedin": "https://www.linkedin.com/in/permejo-427358440/",
   "github": "https://github.com/nicolepermejo",
   "resume": "/Samantha-Permejo-Resume.pdf",
   "photo": "/samantha.jpg",
-  "photoAlt": "Samantha Permejo",
+  "photoAlt": "Portrait of Samantha Nicole C. Permejo",
   "hero": {
-    "title": "Hello, I'm Samantha.",
-    "intro": "I'm an Information Technology student who enjoys building applications, working with databases, and solving problems through code.",
-    "text": "I've worked hands-on with PHP, Java, Python, and Flutter. My school projects include a student affairs system, a desktop point-of-sale app, and a mobile trading app."
+    "headline": "I write the code behind the features.",
+    "lead": "I'm an Information Technology student who enjoys programming, building application functionality, working with databases, and solving technical problems.",
+    "text": "Most of my work so far is school projects in PHP, Java, and Flutter: a student affairs system, a desktop point-of-sale app, and a mobile trading app."
   },
-  "status": "Looking for an on-site IT internship (500 hours) starting January or early February 2027.",
+  "ojt": "On-site · 500 hours · January or early February 2027",
+  "aboutStatement": "Coding the functions, connecting the database, and fixing what breaks.",
   "about": [
-    "I'm a BS Information Technology student at San Pedro College of Business Administration, graduating in 2027. The part of IT I enjoy most is the coding: writing the functions behind a system, getting features to work, and debugging when they don't.",
+    "I'm a BS Information Technology student at San Pedro College of Business Administration, graduating in 2027, and a consistent Dean's Lister. The part of IT I enjoy most is the coding: writing the functions behind a system and getting features to work.",
     "On the OSA System, my main contribution was the PHP and MySQL functionality. On the Oldtown Coffee POS, I programmed the application logic in Java. On SwapKo!, I built features in Flutter and connected Firebase and Groq AI. On our capstone, ITerview, I worked on documentation, the interface, and testing, while my teammates handled the MERN stack.",
-    "I'm comfortable reading and changing existing code, and I like database work. I design interfaces too, but I'm more interested in how a system works than how it looks. My level is basic to intermediate, and PHP, Java, and Python are my strongest languages."
-  ],
-  "enjoy": [
-    "Coding application functions",
-    "Implementing features",
-    "Debugging and troubleshooting",
-    "Working with existing code",
-    "Database integration"
+    "I'm comfortable reading and changing existing code, and I like database work. I design interfaces too, but I'm more interested in how a system works than how it looks."
   ],
   "education": {
     "school": "San Pedro College of Business Administration (SPCBA)",
