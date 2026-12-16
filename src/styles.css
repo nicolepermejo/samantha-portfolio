@@ -61,7 +61,7 @@ ul { padding: 0; list-style: none; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
+.container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
 .muted { color: var(--muted); }
 h1, h2, h3, .wordmark, .p-num, .strongest, .school, .statement, .big-email, .monogram { font-family: var(--head); }
 .skip-link { position: absolute; left: 12px; top: -48px; background: var(--charcoal); color: var(--ivory); padding: 8px 14px; z-index: 30; }
@@ -599,7 +599,7 @@ body::before {
   z-index: -1;
   inset: -12%;
   background: url("/soft-waves.svg") center / cover no-repeat;
-  opacity: .14;
+  opacity: .36;
   pointer-events: none;
   transform: translate3d(-1%, 0, 0) scale(1.03);
   animation: soft-wave-drift 48s ease-in-out infinite alternate;
