@@ -1,9 +1,8 @@
 [
   {
     "id": "iterview",
-    "side": "left",
-    "imgCols": 7,
-    "ratio": "16 / 10",
+    "layout": "feature",
+    "device": "web",
     "title": "ITerview",
     "subtitle": "AI Interview Simulation and Evaluation Platform",
     "type": "Capstone project",
@@ -24,9 +23,8 @@
   },
   {
     "id": "osa",
-    "side": "right",
-    "imgCols": 7,
-    "ratio": "4 / 3",
+    "layout": "splitRight",
+    "device": "web",
     "title": "Office of the Student Affairs (OSA) System",
     "subtitle": "",
     "type": "Academic software project",
@@ -47,9 +45,8 @@
   },
   {
     "id": "oldtown",
-    "side": "left",
-    "imgCols": 6,
-    "ratio": "3 / 2",
+    "layout": "splitLeft",
+    "device": "desktop",
     "title": "Oldtown Coffee POS",
     "subtitle": "Desktop point-of-sale system",
     "type": "Academic software project",
@@ -70,9 +67,8 @@
   },
   {
     "id": "swapko",
-    "side": "right",
-    "imgCols": 4,
-    "ratio": "3 / 4",
+    "layout": "device",
+    "device": "mobile",
     "title": "SwapKo!",
     "subtitle": "Trade-to-trade mobile app",
     "type": "Academic mobile app project",
