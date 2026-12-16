@@ -63,6 +63,8 @@ export default function ProjectGallery({ project, onMissing }) {
 
   const go = (i) => setIndex((i + n) % n);
   const current = images[cur];
+  const previous = n > 1 ? images[(cur - 1 + n) % n] : null;
+  const next = n > 1 ? images[(cur + 1) % n] : null;
 
   const onKeyDown = (e) => {
     if (n < 2) return;
@@ -107,6 +109,16 @@ export default function ProjectGallery({ project, onMissing }) {
         onBlur={() => setKbFocus(false)}
         onKeyDown={onKeyDown}
       >
+        {n > 1 && device !== "mobile" && (
+          <div className="gallery-peeks" aria-hidden="true">
+            <div className="gallery-peek gallery-peek--previous">
+              <img src={previous.src} alt="" loading="lazy" decoding="async" />
+            </div>
+            <div className="gallery-peek gallery-peek--next">
+              <img src={next.src} alt="" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        )}
         <DeviceFrame device={device} ratio={ratio} title={title}>
           <div className="slides" aria-live={running ? "off" : "polite"} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
             {images.map((img, i) => (
