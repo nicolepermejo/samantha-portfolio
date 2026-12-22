@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const KEY = "theme";
-const COLORS = { light: "#F2F7F1", dark: "#17231C" };
+const COLORS = { light: "#F5F3EC", dark: "#0F1714" };
 
 const stored = () => {
   try { return localStorage.getItem(KEY); } catch { return null; }
@@ -28,9 +28,16 @@ export default function useTheme() {
     return () => mq.removeEventListener?.("change", onChange);
   }, []);
 
+  useEffect(() => {
+    const onSync = (e) => setTheme(e.detail);
+    window.addEventListener("themechange", onSync);
+    return () => window.removeEventListener("themechange", onSync);
+  }, []);
+
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";
     setTheme(next);
+    window.dispatchEvent(new CustomEvent("themechange", { detail: next }));
     try { localStorage.setItem(KEY, next); } catch { /* storage may be blocked */ }
   };
 

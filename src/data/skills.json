@@ -1,11 +1,49 @@
 {
   "level": "Basic to intermediate",
-  "strongest": ["PHP", "Java", "Python"],
+  "strongest": [
+    "PHP",
+    "Java",
+    "Python"
+  ],
   "groups": [
-    { "label": "Also know", "items": ["C", "C++", "HTML", "CSS", "JavaScript", "Dart", "VB.NET"] },
-    { "label": "Databases", "items": ["MySQL", "Supabase", "Firebase"] },
-    { "label": "Tools", "items": ["Git", "GitHub", "VS Code", "NetBeans", "XAMPP", "Figma"] },
-    { "label": "Frameworks and AI", "items": ["Flutter", "Groq AI"] }
+    {
+      "label": "Also know",
+      "items": [
+        "C",
+        "C++",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Dart",
+        "VB.NET"
+      ]
+    },
+    {
+      "label": "Databases",
+      "items": [
+        "MySQL",
+        "Supabase",
+        "Firebase"
+      ]
+    },
+    {
+      "label": "Tools",
+      "items": [
+        "Git",
+        "GitHub",
+        "VS Code",
+        "NetBeans",
+        "XAMPP",
+        "Figma"
+      ]
+    },
+    {
+      "label": "Frameworks and AI",
+      "items": [
+        "Flutter",
+        "Groq AI"
+      ]
+    }
   ],
   "abilities": [
     "Writing programs",
@@ -16,8 +54,23 @@
     "Implementing application interfaces"
   ],
   "certifications": [
-    { "title": "Python Essentials 1", "issuer": "Cisco Networking Academy" },
-    { "title": "Cybersecurity Webinar", "issuer": "Upskilltech" },
-    { "title": "Graphic Design 101: Canva Static Ads", "issuer": "Upskilltech" }
+    {
+      "title": "Python Essentials 1",
+      "issuer": "Cisco Networking Academy",
+      "detail": "Course completion · 19 Jun 2025",
+      "file": "/certificates/cisco-python-essentials-1.pdf"
+    },
+    {
+      "title": "Cybersecurity 101: Email Safety | Social Engineering Red Flags",
+      "issuer": "UpskillTechPH",
+      "detail": "Webinar participation · 31 Oct 2026 · 1 hour",
+      "file": "/certificates/upskilltechph-cybersecurity-101.pdf"
+    },
+    {
+      "title": "Graphic Design 101: Canva Static Ads | High-Converting Creatives",
+      "issuer": "UpskillTechPH",
+      "detail": "Webinar participation · 31 Oct 2026 · 2 hours",
+      "file": "/certificates/upskilltechph-graphic-design-101.pdf"
+    }
   ]
 }

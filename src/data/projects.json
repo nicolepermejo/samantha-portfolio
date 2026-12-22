@@ -18,7 +18,7 @@
     "teammates": "The MERN stack implementation.",
     "tech": [],
     "github": "",
-    "demo": "",
+    "demo": "https://iterview.onrender.com",
     "ratio": 1.779,
     "images": [
       {
@@ -28,8 +28,8 @@
       },
       {
         "src": "/projects/iterview/loadingpage.png",
-        "alt": "ITerview loading screen with the fox mascot",
-        "caption": "Loading screen"
+        "alt": "ITerview loading page",
+        "caption": "Loading page"
       },
       {
         "src": "/projects/iterview/studentdashboard.png",
@@ -93,27 +93,27 @@
     "images": [
       {
         "src": "/projects/osa/landingpage.png",
-        "alt": "OSA System landing page",
+        "alt": "Office of the Student Affairs (OSA) System landing page",
         "caption": "Landing page"
       },
       {
         "src": "/projects/osa/loginpage.png",
-        "alt": "OSA System login page",
+        "alt": "Office of the Student Affairs (OSA) System login page",
         "caption": "Login page"
       },
       {
         "src": "/projects/osa/dashboard.png",
-        "alt": "OSA System student dashboard",
+        "alt": "Office of the Student Affairs (OSA) System student dashboard",
         "caption": "Student dashboard"
       },
       {
         "src": "/projects/osa/adminlogin.png",
-        "alt": "OSA System admin login",
+        "alt": "Office of the Student Affairs (OSA) System admin login",
         "caption": "Admin login"
       },
       {
         "src": "/projects/osa/admindashboard.png",
-        "alt": "OSA System admin dashboard",
+        "alt": "Office of the Student Affairs (OSA) System admin dashboard",
         "caption": "Admin dashboard"
       }
     ]
@@ -204,12 +204,12 @@
       },
       {
         "src": "/projects/swapko/dashboard.png",
-        "alt": "SwapKo! dashboard and home feed",
+        "alt": "SwapKo! dashboard",
         "caption": "Dashboard"
       },
       {
         "src": "/projects/swapko/profile.png",
-        "alt": "SwapKo! profile screen",
+        "alt": "SwapKo! profile",
         "caption": "Profile"
       },
       {

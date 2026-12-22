@@ -2,148 +2,136 @@ import site from "./data/site.json";
 import projects from "./data/projects.json";
 import skills from "./data/skills.json";
 import Header from "./components/Header.jsx";
+import Sidebar from "./components/Sidebar.jsx";
 import Hero from "./components/Hero.jsx";
+import Marquee from "./components/Marquee.jsx";
+import Card from "./components/Card.jsx";
+import Icon from "./components/Icon.jsx";
 import ProjectItem from "./components/ProjectItem.jsx";
 import ContactForm from "./components/ContactForm.jsx";
 import CopyEmail from "./components/CopyEmail.jsx";
 import ToTop from "./components/ToTop.jsx";
-import useReveal from "./hooks/useReveal.js";
 
-function Reveal({ as: Tag = "div", className, children }) {
-  const ref = useReveal();
-  return <Tag ref={ref} className={className}>{children}</Tag>;
-}
+const tools = [...new Set([...skills.strongest, ...skills.groups.flatMap((g) => g.items)])];
+const pad = (n) => String(n).padStart(2, "0");
 
 export default function App() {
   return (
     <>
       <a className="skip-link" href="#projects">Skip to projects</a>
       <Header name={site.shortName} resume={site.resume} />
-      <main id="top">
-        <Hero site={site} />
 
-        <section id="projects" className="projects" aria-labelledby="projects-title">
-          <div className="container">
-            <Reveal className="section-head">
-              <h2 id="projects-title">Selected projects</h2>
-              <p>A capstone, a client-based system, and two school projects. Each one lists what I did myself and what my teammates handled. Click any screenshot to enlarge it.</p>
-            </Reveal>
-            <nav className="p-index" aria-label="Project index">
-              {projects.map((p, i) => (
-                <a key={p.id} href={`#${p.id}`}>
-                  <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                  <strong>{p.title}</strong>
-                  <small>{p.type}</small>
-                </a>
-              ))}
-            </nav>
-          </div>
-          {projects.map((p, i) => (
-            <div className={`project-wrap ${p.layout === "device" ? "is-tinted" : ""}`} key={p.id}>
-              <div className="container">
-                <ProjectItem project={p} number={String(i + 1).padStart(2, "0")} />
-              </div>
-            </div>
-          ))}
-        </section>
+      <div className="shell">
+        <Sidebar site={site} />
 
-        <section id="about" className="about" aria-labelledby="about-title">
-          <div className="container">
-            <Reveal className="about-grid">
-              <div>
-                <h2 id="about-title" className="kicker">About me</h2>
-                <p className="statement">{site.aboutStatement}</p>
-              </div>
-              <div className="about-text">
-                {site.about.map((t) => <p key={t}>{t}</p>)}
-              </div>
-            </Reveal>
-          </div>
-        </section>
+        <div className="main">
+          <main id="top">
+            <Hero site={site} />
+            <Marquee items={tools} />
 
-        <section id="skills" className="skills" aria-labelledby="skills-title">
-          <div className="container">
-            <Reveal className="skills-grid">
-              <div>
-                <h2 id="skills-title" className="kicker">Technical skills</h2>
-                <p className="level">Programming level: <strong>{skills.level}</strong></p>
-              </div>
-              <div>
-                <p className="strongest-label">Strongest languages</p>
-                <ul className="strongest">
-                  {skills.strongest.map((s) => <li key={s}>{s}</li>)}
-                </ul>
-                <dl className="skill-list">
-                  {skills.groups.map((g) => (
-                    <div className="skill-row" key={g.label}>
-                      <dt>{g.label}</dt>
-                      <dd>{g.items.join(", ")}</dd>
+            <div className="canvas">
+              {/* Projects */}
+              <section id="projects" className="projects" aria-labelledby="projects-title">
+                <div className="projects-head">
+                  <span className="ico"><Icon name="folder" size={18} /></span>
+                  <div>
+                    <h2 id="projects-title">Selected projects</h2>
+                    <p className="card-sub">A capstone, a client-based system, and two school projects. Each one lists what I did myself and what my teammates handled. Click a screenshot to enlarge it.</p>
+                  </div>
+                </div>
+                <nav className="p-index" aria-label="Project index">
+                  {projects.map((p, i) => (
+                    <a key={p.id} href={`#${p.id}`}><span className="n">{pad(i + 1)}</span>{p.title.replace(/^Office of the Student Affairs \(OSA\) System$/, "OSA System")}</a>
+                  ))}
+                </nav>
+                <div className="project-list">
+                  {projects.map((p, i) => (
+                    <div className={`project-card ${i % 2 === 1 ? "is-dark" : ""}`} key={p.id}>
+                      <ProjectItem project={p} number={pad(i + 1)} />
                     </div>
                   ))}
-                </dl>
-                <p className="strongest-label abilities-label">What I can do</p>
-                <ul className="abilities">
-                  {skills.abilities.map((a) => <li key={a}>{a}</li>)}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+                </div>
+              </section>
 
-        <section id="background" className="background" aria-labelledby="background-title">
-          <div className="container">
-            <Reveal className="bg-grid">
-              <div>
-                <h2 id="background-title" className="kicker">Education</h2>
-                <p className="school">{site.education.school}</p>
-                <p>{site.education.degree}</p>
-                <p className="muted">{site.education.graduation}</p>
-                <p className="recognition">{site.education.recognition}</p>
+              {/* About, skills, education, credentials */}
+              <div className="bento">
+                <Card id="about" icon="user" title="About" sub="Who I am and how I work." className="span-7">
+                  <p className="statement">{site.aboutStatement}</p>
+                  <div className="prose">
+                    {site.about.map((t) => <p key={t}>{t}</p>)}
+                  </div>
+                </Card>
 
-                <h3 className="kicker sub-kicker">Project experience</h3>
-                <ul className="exp">
-                  {projects.map((p) => (
-                    <li key={p.id}><a href="#projects"><strong>{p.title}</strong></a><span className="muted">{p.role}</span></li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="kicker">Certifications and training</h3>
-                <ul className="certs">
-                  {skills.certifications.map((c) => (
-                    <li key={c.title}><strong>{c.title}</strong><span className="muted">{c.issuer}</span></li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+                <Card id="skills" icon="code" title="Strongest languages" sub={`Programming level: ${skills.level}`} className="span-5">
+                  <ul className="strongest">
+                    {skills.strongest.map((s) => <li key={s}>{s}</li>)}
+                  </ul>
+                  <h3 className="mini-title">What I can do</h3>
+                  <ul className="abilities">
+                    {skills.abilities.map((a) => <li key={a}>{a}</li>)}
+                  </ul>
+                </Card>
 
-        <section id="contact" className="contact" aria-labelledby="contact-title">
-          <div className="container">
-            <div className="contact-grid">
-              <div>
-                <h2 id="contact-title">Say hello.</h2>
-                <p className="contact-intro">I'm looking for an OJT placement and happy to talk about my projects. Send me a message here or email me directly.</p>
-                <a className="big-email" href={`mailto:${site.email}`}>{site.email}</a>
-                <CopyEmail email={site.email} />
-                <ul className="contact-list">
-                  <li><span>LinkedIn</span><a href={site.linkedin} target="_blank" rel="noreferrer">linkedin.com/in/permejo-427358440</a></li>
-                  <li><span>GitHub</span><a href={site.github} target="_blank" rel="noreferrer">github.com/nicolepermejo</a></li>
-                  <li><span>Based in</span>{site.location}</li>
-                </ul>
+                <Card icon="briefcase" title="Tech stack" sub="Languages, databases, tools, and frameworks." className="span-4">
+                  <dl className="stack-list">
+                    {skills.groups.map((g, i) => (
+                      <div className="stack-row" key={g.label}>
+                        <dt>{g.label}</dt>
+                        <dd>{g.items.join(", ")}</dd>
+                        <span className="num" aria-hidden="true">{pad(i + 1)}</span>
+                      </div>
+                    ))}
+                  </dl>
+                </Card>
+
+                <Card id="background" icon="cap" title="Education" sub={site.education.graduation} className="span-4">
+                  <p className="school">{site.education.school}</p>
+                  <p>{site.education.degree}</p>
+                  <p className="pill">{site.education.recognition}</p>
+                  {site.education.gpa && <p className="gpa">{site.education.gpa}</p>}
+                  <h3 className="mini-title">Project experience</h3>
+                  <ul className="exp">
+                    {projects.map((p) => (
+                      <li key={p.id}><a href={`#${p.id}`}><strong>{p.title}</strong></a><span>{p.role}</span></li>
+                    ))}
+                  </ul>
+                </Card>
+
+                <Card icon="award" title="Credentials" sub="Certifications and training." className="span-4">
+                  <ul className="certs">
+                    {skills.certifications.map((c) => (
+                      <li key={c.title}><Icon name="award" size={18} /><div><strong>{c.title}</strong><span>{c.issuer}</span>{c.detail && <span>{c.detail}</span>}{c.file && <a href={c.file} target="_blank" rel="noreferrer">View certificate ↗</a>}</div></li>
+                    ))}
+                  </ul>
+                </Card>
               </div>
-              <ContactForm to={site.email} accessKey={import.meta.env.VITE_WEB3FORMS_KEY || site.web3formsKey} />
+
+              {/* Contact */}
+              <section id="contact" className="contact-card" aria-labelledby="contact-title">
+                <div className="contact-grid">
+                  <div>
+                    <h2 id="contact-title">Say hello.</h2>
+                    <p className="contact-intro">I'm looking for an OJT placement and happy to talk about my projects. Send me a message here or email me directly.</p>
+                    <a className="big-email" href={`mailto:${site.email}`}>{site.email}</a>
+                    <CopyEmail email={site.email} />
+                    <ul className="contact-list">
+                      <li><span>LinkedIn</span><a href={site.linkedin} target="_blank" rel="noreferrer">linkedin.com/in/permejo-427358440</a></li>
+                      <li><span>GitHub</span><a href={site.github} target="_blank" rel="noreferrer">github.com/nicolepermejo</a></li>
+                      <li><span>Based in</span>{site.location}</li>
+                    </ul>
+                  </div>
+                  <ContactForm to={site.email} accessKey={import.meta.env.VITE_WEB3FORMS_KEY || site.web3formsKey} />
+                </div>
+              </section>
             </div>
-          </div>
-        </section>
-      </main>
-      <footer className="site-footer">
-        <div className="container footer-row">
-          <span>© {new Date().getFullYear()} {site.name}</span>
-          <a href="#top">Back to top</a>
+          </main>
+
+          <footer className="site-footer">
+            <span>© {new Date().getFullYear()} {site.name}</span>
+            <a href="#top">Back to top</a>
+          </footer>
         </div>
-      </footer>
+      </div>
       <ToTop />
     </>
   );
