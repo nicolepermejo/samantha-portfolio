@@ -5,13 +5,12 @@ import Lightbox from "./Lightbox.jsx";
 const DELAY = 5000;
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-const pad = (n) => String(n).padStart(2, "0");
 
 /**
  * A project "stage": vertical timeline, the project text (intro), and a slider where
  * the current screenshot is shown large and the next ones peek in from the right.
  * - Auto-advances; pauses on mouse hover, keyboard focus, off-screen, hidden tab, or enlarged view.
- * - Prev / next / pause buttons, timeline dots, swipe, arrow keys. Starts paused under reduced motion.
+ * - Automatic advance, small on-picture prev / next buttons, timeline dots, swipe, and arrow keys.
  * - Click the current screenshot to enlarge it; click a peeking one to bring it forward.
  * - Each screenshot keeps its own real ratio inside its device frame (never cropped or stretched).
  * - Images that fail to load are dropped; if none load, onMissing() is called.
@@ -30,7 +29,7 @@ export default function ProjectGallery({ project, intro, onMissing }) {
   const [index, setIndex] = useState(0);
   const [ratios, setRatios] = useState({});
   const [x, setX] = useState(0);
-  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
+  const [playing] = useState(() => !prefersReducedMotion());
   const [hover, setHover] = useState(false);
   const [kbFocus, setKbFocus] = useState(false);
   const [inView, setInView] = useState(true);
@@ -84,8 +83,6 @@ export default function ProjectGallery({ project, intro, onMissing }) {
   if (n === 0) return null;
 
   const go = (i) => setIndex((i + n) % n);
-  const current = images[cur];
-
   const onKeyDown = (e) => {
     if (n < 2) return;
     if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
@@ -171,27 +168,13 @@ export default function ProjectGallery({ project, intro, onMissing }) {
               </div>
             ))}
           </div>
-        </div>
-
-        <div className="g-controls">
-          <p className="g-now" aria-live="polite">
-            <span className="g-count">{pad(cur + 1)} / {pad(n)}</span>
-            <span className="g-title">{current.caption || current.alt}</span>
-          </p>
           {n > 1 && (
-            <div className="g-btns">
-              <button type="button" className="icon-btn" onClick={() => go(cur - 1)} aria-label="Previous image">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <div className="stage-arrows" role="group" aria-label="Screenshot controls">
+              <button type="button" className="stage-arrow stage-arrow--prev" onClick={() => go(cur - 1)} aria-label="Previous image">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
-              <button type="button" className="icon-btn" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause automatic slideshow" : "Play automatic slideshow"}>
-                {playing ? (
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
-                ) : (
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>
-                )}
-              </button>
-              <button type="button" className="icon-btn" onClick={() => go(cur + 1)} aria-label="Next image">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <button type="button" className="stage-arrow stage-arrow--next" onClick={() => go(cur + 1)} aria-label="Next image">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
             </div>
           )}
