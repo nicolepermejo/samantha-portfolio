@@ -184,15 +184,33 @@ h2 { font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.0
 .r-dot span { position: relative; font: 800 .85rem var(--head); color: var(--on-accent); }
 .stage-text { grid-area: text; min-width: 0; }
 .stage-text--solo { max-width: 60ch; }
-.g-controls { grid-area: ctrl; display: flex; flex-direction: column; gap: 16px; margin-top: 28px; align-self: start; }
-.g-now { display: flex; align-items: baseline; gap: 14px; }
-.g-count { font: 800 .9rem var(--head); color: var(--accent); font-variant-numeric: tabular-nums; }
-.g-title { font: 800 1.3rem/1.2 var(--head); letter-spacing: -.02em; color: var(--heading); }
-.g-btns { display: flex; gap: 10px; }
 .stage-view { grid-area: view; align-self: center; min-width: 0; overflow: hidden; padding: 20px 0 44px; margin-right: calc(-1 * var(--pad)); }
 .track { position: relative; display: flex; align-items: center; gap: 28px; width: 100%; transition: transform .65s cubic-bezier(.2, .7, .2, 1); touch-action: pan-y; }
 .slide { flex: none; transform: scale(.8); transform-origin: left center; opacity: .45; transition: transform .65s cubic-bezier(.2, .7, .2, 1), opacity .5s; }
 .slide.is-active { transform: none; opacity: 1; }
+.stage-arrows {
+  position: absolute;
+  z-index: 4;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+.stage-arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 50%;
+  background: rgba(17, 29, 24, .78);
+  color: #F4F7F4;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background .18s ease, transform .18s ease;
+}
+.stage-arrow:hover { background: var(--accent); transform: translateY(-1px); }
 .project-card .icon-btn { background: transparent; box-shadow: none; border-color: var(--accent); }
 .project-card .icon-btn:hover { background: var(--accent); }
 
@@ -247,10 +265,10 @@ h2 { font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.0
 .contact-card .btn-primary:hover { background: var(--sage); border-color: var(--sage); color: var(--forest); }
 .contact-card .btn[disabled] { opacity: .7; cursor: progress; }
 
-.visits { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 14px; border: 1px solid var(--card-line); border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font-size: .82rem; color: var(--muted); }
+.visits { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 7px 14px; border: 1px solid var(--card-line); border-radius: 999px; background: color-mix(in srgb, var(--card) 92%, transparent); box-shadow: var(--shadow); font-size: .82rem; color: var(--muted); backdrop-filter: blur(12px); }
 .visits strong { color: var(--fg); font-variant-numeric: tabular-nums; }
 .visits-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.side-visits { align-self: center; margin-top: auto; }
+.side-visits { position: fixed; left: 24px; bottom: 24px; z-index: 18; align-self: center; margin-top: auto; border-color: var(--accent); }
 .side-visits + .side-foot { margin-top: 0; }
 .foot-visits { display: none; }
 .site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 24px 8px 28px; font-size: .88rem; color: var(--muted); }
@@ -295,7 +313,6 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
   .rail { grid-row: auto; flex-direction: row; justify-content: center; padding: 0; gap: 2px; align-self: center; }
   .rail::before { top: 50%; bottom: auto; left: 22px; right: 22px; width: auto; height: 1.5px; margin: -.75px 0 0; }
   .stage-view { align-self: stretch; margin-top: 24px; padding-bottom: 28px; }
-  .g-controls { margin-top: 0; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   .stage--web, .stage--desktop { --sh: min(34cqw, 330px); }
   .stage--mobile { --sh: min(60cqw, 470px, calc(72dvh - 52px)); }
   .p-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -313,7 +330,7 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
   .span-4:last-child { grid-column: span 12; }
 }
 @media (max-width: 1000px) {
-  .foot-visits { display: inline-flex; }
+  .foot-visits { position: fixed; left: 16px; bottom: 16px; z-index: 18; display: inline-flex; border-color: var(--accent); }
   .side-visits { display: none; }
   .topbar { display: block; }
   .shell { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px 16px 0; }

@@ -17,7 +17,11 @@ function lookup(code) {
   if (!pending) {
     pending = fetch(`https://${code}.goatcounter.com/counter//.json`, { headers: { Accept: "application/json" } })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => (d && d.count && Number(String(d.count).replace(/\D/g, "")) > 0 ? String(d.count) : null))
+      .then((d) => {
+        if (!d || d.count === undefined || d.count === null) return null;
+        const value = Number(String(d.count).replace(/\D/g, ""));
+        return Number.isFinite(value) ? String(value) : null;
+      })
       .catch(() => null);
   }
   return pending;
