@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import site from "../data/site.json";
 
 // One shared lookup, so several counters on the page make a single request.
@@ -44,10 +45,11 @@ export default function VisitCounter({ className = "" }) {
   }, [code]);
 
   if (!code || !count) return null;
-  return (
+  return createPortal(
     <p className={`visits ${className}`} title="Total page views, counted without cookies">
       <span className="visits-dot" aria-hidden="true" />
       <strong>{count}</strong> visits
-    </p>
+    </p>,
+    document.body
   );
 }
