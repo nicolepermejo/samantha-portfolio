@@ -16,7 +16,7 @@ function loadScript(code) {
 function lookup(code) {
   if (!pending) {
     pending = fetch(`https://${code}.goatcounter.com/counter//.json`, { headers: { Accept: "application/json" } })
-      .then((r) => (r.ok ? r.json() : null))
+      .then((r) => r.json().catch(() => null))
       .then((d) => {
         if (!d || d.count === undefined || d.count === null) return null;
         const value = Number(String(d.count).replace(/\D/g, ""));
