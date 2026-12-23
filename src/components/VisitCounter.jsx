@@ -17,7 +17,7 @@ function lookup(code) {
   if (!pending) {
     pending = fetch(`https://${code}.goatcounter.com/counter//.json`, { headers: { Accept: "application/json" } })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => (d && d.count ? String(d.count) : null))
+      .then((d) => (d && d.count && Number(String(d.count).replace(/\D/g, "")) > 0 ? String(d.count) : null))
       .catch(() => null);
   }
   return pending;
