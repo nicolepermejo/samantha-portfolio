@@ -11,6 +11,11 @@ function loadScript(code) {
   document.head.appendChild(s);
 }
 
+const parseCount = (svg) => {
+  const match = svg.match(/id="gcvc-views"[^>]*>([\d,]+)</);
+  return match ? match[1] : null;
+};
+
 /**
  * GoatCounter's official SVG counter is used because its JSON endpoint
  * reports zero even when the page's visit count is non-zero.
@@ -24,15 +29,28 @@ export default function VisitCounter({ className = "" }) {
     loadScript(code);
     let alive = true;
 
-    fetch("/api/counter")
-      .then((response) => response.ok ? response.text() : "")
-      .then((svg) => {
-        const match = svg.match(/id="gcvc-views"[^>]*>([\d,]+)</);
-        if (alive && match) setCount(match[1]);
-      })
-      .catch(() => null);
+    const refresh = () => {
+      fetch(`/api/counter?t=${Date.now()}`, { cache: "no-store" })
+        .then((response) => response.ok ? response.text() : "")
+        .then((svg) => {
+          const next = parseCount(svg);
+          if (alive && next !== null) setCount(next);
+        })
+        .catch(() => null);
+    };
 
-    return () => { alive = false; };
+    refresh();
+    const interval = window.setInterval(refresh, 30000);
+    const onVisible = () => {
+      if (!document.hidden) refresh();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+
+    return () => {
+      alive = false;
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, [code]);
 
   if (!code || count === null) return null;
