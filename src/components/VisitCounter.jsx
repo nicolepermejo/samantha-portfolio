@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import site from "../data/site.json";
 
@@ -17,21 +17,30 @@ function loadScript(code) {
  */
 export default function VisitCounter({ className = "" }) {
   const code = (import.meta.env.VITE_GOATCOUNTER || site.goatcounter || "").trim();
+  const [count, setCount] = useState(null);
 
   useEffect(() => {
     if (!code) return;
     loadScript(code);
+    let alive = true;
+
+    fetch("/api/counter")
+      .then((response) => response.ok ? response.text() : "")
+      .then((svg) => {
+        const match = svg.match(/id="gcvc-views"[^>]*>([\d,]+)</);
+        if (alive && match) setCount(match[1]);
+      })
+      .catch(() => null);
+
+    return () => { alive = false; };
   }, [code]);
 
-  if (!code) return null;
+  if (!code || count === null) return null;
   return createPortal(
-    <img
-      className={`visits ${className}`}
-      src="/api/counter"
-      alt="Total page views"
-      title="Total page views, counted without cookies"
-      style={{ position: "fixed", zIndex: 9999, visibility: "visible", opacity: 1 }}
-    />,
+    <p className={`visits ${className}`} title="Total page views, counted without cookies">
+      <span className="visits-dot" aria-hidden="true" />
+      <strong>{count}</strong> visits
+    </p>,
     document.body
   );
 }
