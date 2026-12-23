@@ -1,8 +1,0 @@
-{
-  "rewrites": [
-    {
-      "source": "/gc-counter",
-      "destination": "https://nicpermejo.goatcounter.com/counter/%2F.svg"
-    }
-  ]
-}
