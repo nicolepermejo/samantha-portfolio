@@ -1,9 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import site from "../data/site.json";
-
-// One shared lookup, so several counters on the page make a single request.
-let pending = null;
 
 function loadScript(code) {
   if (document.querySelector("script[data-goatcounter]")) return;
@@ -14,42 +11,27 @@ function loadScript(code) {
   document.head.appendChild(s);
 }
 
-function lookup(code) {
-  if (!pending) {
-    pending = fetch(`https://${code}.goatcounter.com/counter//.json`, { headers: { Accept: "application/json" } })
-      .then((r) => r.json().catch(() => null))
-      .then((d) => {
-        if (!d || d.count === undefined || d.count === null) return null;
-        const value = Number(String(d.count).replace(/\D/g, ""));
-        return Number.isFinite(value) ? String(value) : null;
-      })
-      .catch(() => null);
-  }
-  return pending;
-}
-
 /**
- * Real visit count from GoatCounter. It shows nothing until the count loads,
- * and nothing at all if GoatCounter is not set up or can't be reached (never a made-up number).
+ * GoatCounter's official SVG counter is used because its JSON endpoint
+ * reports zero even when the page's visit count is non-zero.
  */
 export default function VisitCounter({ className = "" }) {
   const code = (import.meta.env.VITE_GOATCOUNTER || site.goatcounter || "").trim();
-  const [count, setCount] = useState(null);
 
   useEffect(() => {
     if (!code) return;
     loadScript(code);
-    let alive = true;
-    lookup(code).then((c) => alive && setCount(c));
-    return () => { alive = false; };
   }, [code]);
 
-  if (!code || !count) return null;
+  if (!code) return null;
   return createPortal(
-    <p className={`visits ${className}`} title="Total page views, counted without cookies">
-      <span className="visits-dot" aria-hidden="true" />
-      <strong>{count}</strong> visits
-    </p>,
+    <img
+      className={`visits ${className}`}
+      src={`https://${code}.goatcounter.com/counter/%2F.svg`}
+      alt="Total page views"
+      title="Total page views, counted without cookies"
+      style={{ position: "fixed", zIndex: 9999, visibility: "visible", opacity: 1 }}
+    />,
     document.body
   );
 }
