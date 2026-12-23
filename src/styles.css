@@ -268,7 +268,7 @@ h2 { font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.0
 .visits { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 7px 14px; border: 1px solid var(--accent); border-radius: 999px; background: color-mix(in srgb, var(--card) 92%, transparent); box-shadow: var(--shadow); font-size: .82rem; color: var(--muted); backdrop-filter: blur(12px); }
 .visits strong { color: var(--fg); font-variant-numeric: tabular-nums; }
 .visits-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.side-visits { position: fixed; left: 24px; bottom: 24px; z-index: 18; align-self: center; margin-top: auto; border-color: var(--accent); }
+.side-visits { position: fixed; right: 24px; bottom: 24px; z-index: 18; align-self: center; margin-top: auto; border-color: var(--accent); }
 .side-visits + .side-foot { margin-top: 0; }
 .foot-visits { display: none; }
 .site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 24px 8px 28px; font-size: .88rem; color: var(--muted); }
@@ -330,7 +330,7 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
   .span-4:last-child { grid-column: span 12; }
 }
 @media (max-width: 1000px) {
-  .foot-visits { position: fixed; left: 16px; bottom: 16px; z-index: 18; display: inline-flex; border-color: var(--accent); }
+  .foot-visits { position: fixed; right: 16px; bottom: 16px; z-index: 18; display: inline-flex; border-color: var(--accent); }
   .side-visits { display: none; }
   .topbar { display: block; }
   .shell { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px 16px 0; }
