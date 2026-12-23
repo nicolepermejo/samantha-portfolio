@@ -11,6 +11,7 @@ import ProjectItem from "./components/ProjectItem.jsx";
 import ContactForm from "./components/ContactForm.jsx";
 import CopyEmail from "./components/CopyEmail.jsx";
 import ToTop from "./components/ToTop.jsx";
+import VisitCounter from "./components/VisitCounter.jsx";
 
 const tools = [...new Set([...skills.strongest, ...skills.groups.flatMap((g) => g.items)])];
 const pad = (n) => String(n).padStart(2, "0");
@@ -128,6 +129,7 @@ export default function App() {
 
           <footer className="site-footer">
             <span>© {new Date().getFullYear()} {site.name}</span>
+            <VisitCounter className="foot-visits" />
             <a href="#top">Back to top</a>
           </footer>
         </div>

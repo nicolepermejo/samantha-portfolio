@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import useActiveSection from "../hooks/useActiveSection.js";
 import ThemeToggle from "./ThemeToggle.jsx";
 import Icon from "./Icon.jsx";
+import VisitCounter from "./VisitCounter.jsx";
 
 export const NAV = [
   { id: "top", label: "Home", icon: "home" },
@@ -64,6 +65,7 @@ export default function Sidebar({ site }) {
       </nav>
 
       <a className="btn btn-primary side-resume" href={site.resume} download><Icon name="download" size={18} />Resume</a>
+      <VisitCounter className="side-visits" />
       <p className="side-foot">© {new Date().getFullYear()} {site.name}</p>
     </aside>
   );
