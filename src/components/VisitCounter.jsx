@@ -27,7 +27,7 @@ export default function VisitCounter({ className = "" }) {
   return createPortal(
     <img
       className={`visits ${className}`}
-      src={`https://${code}.goatcounter.com/counter/%2F.svg`}
+      src="/gc-counter"
       alt="Total page views"
       title="Total page views, counted without cookies"
       style={{ position: "fixed", zIndex: 9999, visibility: "visible", opacity: 1 }}
